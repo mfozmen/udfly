@@ -107,43 +107,6 @@ docs: add screenshot to README
 
 **One concern per commit.** If your commit message needs an "and" or two types, split into two commits. `feat: add parser and update README` → bad. `feat(parser): add table parsing` + `docs: document table support` → good.
 
-### 5. TDD + branch + PR workflow in practice
-
-Concrete example for a new feature:
-
-```bash
-# 1. Branch off latest main
-git checkout main && git pull
-git checkout -b feat/parser-table-rendering
-
-# 2. Red: write a failing test
-vim test/parser.test.mjs   # add test for table parsing
-npm test                    # confirm it FAILS for the right reason
-git add test/
-git commit -m "test(parser): add failing test for table element parsing"
-
-# 3. Green: minimum code to pass
-vim src/parser.js           # implement table parsing
-npm test                    # confirm GREEN
-git add src/
-git commit -m "feat(parser): parse <table> elements into row/cell tree"
-
-# 4. Refactor if needed (optional commit)
-vim src/parser.js           # extract helper, rename, etc.
-npm test                    # still green
-git add src/
-git commit -m "refactor(parser): extract cell-paragraph collection into helper"
-
-# 5. Push and open PR
-git push -u origin feat/parser-table-rendering
-gh pr create --title "feat(parser): table element parsing" --body "..."
-
-# 6. After merge
-git checkout main && git pull
-git branch -d feat/parser-table-rendering
-git push origin --delete feat/parser-table-rendering
-```
-
 ## Code style
 
 - **JavaScript**: ES modules. Async/await over `.then()`. Named exports preferred. No semicolon-less style — use semicolons.
@@ -175,24 +138,6 @@ The brief in `CLAUDE_CODE_BRIEF.md` defines four stages. Do not skip ahead.
 - Never invent UDF format details. If unsure, inspect the real samples or ask.
 - Never claim a task is done without running tests and seeing green.
 - Never bypass tests with `.skip`, `.only`, or `if (false)` in committed code.
-
-## Quick reference — commands
-
-```bash
-# Dev
-npm run tauri dev          # run app in dev mode
-npm test                   # run all tests
-npm run test:parser        # parser tests only
-
-# Build
-npm run tauri build        # production build for current platform
-
-# Git
-git checkout -b <branch>   # always start from main pulled fresh
-gh pr create               # open PR via GitHub CLI
-gh pr view --web           # open PR in browser
-gh pr merge --squash       # squash-merge (after approval)
-```
 
 ## When something is unclear
 
